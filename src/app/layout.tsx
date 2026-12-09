@@ -14,7 +14,12 @@ const body = Inter({
   subsets: ["latin"],
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:4317";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Highland Marquee Lahore | Wedding Venue at Garrison Golf & Country Club",
   description:
     "Book Highland Marquee for your Barat, Walima, Mehndi or Nikkah in Lahore. 10 to 800 guests, in-house catering from PKR 3,000 per head, free parking. Check your date on WhatsApp.",
