@@ -1,20 +1,24 @@
-# Highland Marquee — one-page sales website
+# Highland Marquee
 
-A conversion-focused one-pager for **Highland Marquee by Javed Nasir**, a Moroccan-style wedding venue at Hall No. 17, Garrison Golf & Country Club, Lahore. Built as a pitch: the business currently only has Instagram, Facebook and TikTok.
+A premium one-page website for **Highland Marquee by Javed Nasir**, the Moroccan-style wedding and event venue at Hall No. 17, Garrison Golf & Country Club, Lahore.
 
-Every section pushes the visitor toward one action: **message the venue on WhatsApp or call**.
+It turns the venue's Instagram, Facebook, TikTok and YouTube presence into a site that shows the halls and turns visitors into booking inquiries.
 
 ## What's on the page
 
-- **Hero** with Google rating, headline offer (10–800 guests, catering from PKR 3,000/head) and a WhatsApp "check my date" button
-- **Quick facts** bar: capacity, price, in-house kitchen, free parking
-- **Three halls** (Main Marquee, Basement, Maisonette) each with its own pre-filled WhatsApp enquiry
-- **Gallery** using the venue's own photos, linking to Instagram
-- **Instant estimate**: guests × menu range + decor, with the 25% advance, sent to WhatsApp in one tap
-- **Booking steps**, **Google reviews**, **enquiry form** (opens WhatsApp with all details filled in), **FAQ** covering policies, **map and directions**
-- Sticky header and a mobile bottom bar with Call / WhatsApp / Price
+- Transparent navigation that turns solid on scroll, with a full-screen mobile menu
+- Full-screen hero using the venue's own evening entrance photograph
+- About, events, services and "why Highland" sections
+- A masonry gallery with a lightbox (keyboard, swipe, previous and next)
+- A booking form that checks every field, then opens WhatsApp with the inquiry filled in
+- Guest reviews quoted from public Google reviews
+- Address, both phone numbers, hours, social links and a map
 
-Business facts (numbers, prices, capacities, timings, policies) live in `src/lib/business.ts`. They come from public listings (Shadiyana, BYAH, Google) and should be confirmed with the owner before going live.
+## Where the facts come from
+
+Everything shown — capacities, timings, phone numbers, address and reviews — comes from the venue's own posts or its public Google and wedding-directory listings. There is no public email address, so none is shown. Prices are not published because no current official price list was available. All of it lives in `src/config/site.ts`.
+
+Photographs are the venue's own, taken from its Facebook profile, YouTube channel and Google listing. Several are stills from social videos; replace the files in `public/images/` with the owner's originals (same file names) when they are available. The logo in `public/images/logo.png` is the official mark.
 
 ## Run locally
 
@@ -26,10 +30,10 @@ npm run dev -- -p 4317
 Then open http://localhost:4317.
 
 ```bash
-npm run build   # production build
+npm run build
 npm run lint
 ```
 
 ## Stack
 
-Next.js (App Router), TypeScript, Tailwind CSS v4, shadcn/ui (Base UI). No backend: enquiries go straight to the venue's WhatsApp. Next steps for a full project could include a CRM or email lead capture, Meta Pixel / Google Analytics conversion tracking, an Urdu version and a full photo gallery.
+Next.js (App Router), TypeScript, Tailwind CSS v4, shadcn/ui and Motion. Inquiries go straight to the venue's WhatsApp. Nothing is stored on the site.

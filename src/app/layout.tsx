@@ -1,58 +1,73 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
-import { business } from "@/lib/business";
+import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import { site } from "@/config/site";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
 });
 
-const body = Inter({
+const body = Montserrat({
   variable: "--font-body",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
 });
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "http://localhost:4317";
 
+const title = "Highland Marquee | Wedding & Event Venue at Garrison Golf & Country Club, Lahore";
+const description =
+  "Highland Marquee is a Moroccan-inspired wedding and event venue at Hall No. 17, Garrison Golf & Country Club, Lahore. Explore the venue, view the gallery and send a booking inquiry.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Highland Marquee Lahore | Wedding Venue at Garrison Golf & Country Club",
-  description:
-    "Book Highland Marquee for your Barat, Walima, Mehndi or Nikkah in Lahore. 10 to 800 guests, in-house catering from PKR 3,000 per head, free parking. Check your date on WhatsApp.",
+  title,
+  description,
+  keywords: [
+    "Highland Marquee",
+    "wedding venue Lahore",
+    "marquee Lahore",
+    "Garrison Golf and Country Club marquee",
+    "banquet hall Lahore Cantt",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Highland Marquee — Lahore's Moroccan-inspired wedding venue",
-    description:
-      "10 to 800 guests · In-house catering from PKR 3,000/head · Garrison Golf & Country Club, Lahore.",
-    images: ["/images/facade.jpg"],
+    title: "Highland Marquee — Where every celebration becomes a beautiful memory",
+    description,
+    images: [{ url: "/images/entrance-night.jpg", width: 946, height: 960, alt: "Highland Marquee entrance" }],
     type: "website",
+    locale: "en_PK",
+    siteName: site.name,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2b2520",
+  themeColor: "#15100e",
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "EventVenue",
-  name: business.name,
-  image: "/images/facade.jpg",
-  telephone: business.phoneLandlineRaw,
+  name: site.name,
+  description: site.description,
+  image: `${siteUrl}/images/entrance-night.jpg`,
+  logo: `${siteUrl}/images/logo.png`,
+  telephone: site.phone.tel,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Hall No. 17, Garrison Golf & Country Club",
+    streetAddress: `${site.address.line1}, New Airport Road`,
     addressLocality: "Lahore",
+    addressRegion: "Punjab",
     addressCountry: "PK",
   },
-  geo: { "@type": "GeoCoordinates", latitude: business.coords.lat, longitude: business.coords.lng },
+  geo: { "@type": "GeoCoordinates", latitude: site.coords.lat, longitude: site.coords.lng },
   openingHours: "Mo-Su 11:00-22:00",
-  maximumAttendeeCapacity: 800,
-  priceRange: "PKR 3,000 – 4,500 per head",
-  sameAs: Object.values(business.social),
+  sameAs: Object.values(site.social).map((s) => s.url),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

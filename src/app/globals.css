@@ -10,9 +10,16 @@
   --font-sans: var(--font-body);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-display);
-  --color-gold: var(--gold);
-  --color-gold-deep: var(--gold-deep);
-  --color-whatsapp: var(--whatsapp);
+  --color-gold: var(--brand-gold);
+  --color-gold-light: var(--brand-gold-light);
+  --color-gold-deep: var(--brand-gold-deep);
+  --color-maroon: var(--brand-maroon);
+  --color-maroon-deep: var(--brand-maroon-deep);
+  --color-wine: var(--brand-wine);
+  --color-ink: var(--brand-ink);
+  --color-ink-soft: var(--brand-ink-soft);
+  --color-ivory: var(--brand-ivory);
+  --color-sand: var(--brand-sand);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -52,41 +59,50 @@
 }
 
 :root {
-  --background: oklch(0.985 0.008 85);
-  --foreground: oklch(0.22 0.02 60);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.02 60);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.02 60);
-  --primary: oklch(0.24 0.025 60);
-  --primary-foreground: oklch(0.97 0.015 85);
-  --secondary: oklch(0.95 0.02 85);
-  --secondary-foreground: oklch(0.24 0.025 60);
-  --muted: oklch(0.955 0.014 85);
-  --muted-foreground: oklch(0.48 0.025 65);
-  --accent: oklch(0.93 0.04 85);
-  --accent-foreground: oklch(0.24 0.025 60);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.02 80);
-  --input: oklch(0.88 0.02 80);
-  --ring: oklch(0.7 0.11 78);
-  --gold: oklch(0.74 0.12 80);
-  --gold-deep: oklch(0.58 0.11 72);
-  --whatsapp: oklch(0.62 0.17 150);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Brand palette sampled from the official Highland Marquee logo and posts */
+  --brand-gold: #c59b6e;
+  --brand-gold-light: #e2c9a6;
+  --brand-gold-deep: #8f6a40;
+  --brand-maroon: #8c1125;
+  --brand-maroon-deep: #5a0c18;
+  --brand-wine: #802739;
+  --brand-ink: #15100e;
+  --brand-ink-soft: #221916;
+  --brand-ivory: #faf6f0;
+  --brand-sand: #f1e8db;
+
+  --background: var(--brand-ivory);
+  --foreground: var(--brand-ink);
+  --card: #ffffff;
+  --card-foreground: var(--brand-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--brand-ink);
+  --primary: var(--brand-ink);
+  --primary-foreground: var(--brand-ivory);
+  --secondary: var(--brand-sand);
+  --secondary-foreground: var(--brand-ink);
+  --muted: var(--brand-sand);
+  --muted-foreground: #6b5d52;
+  --accent: var(--brand-sand);
+  --accent-foreground: var(--brand-ink);
+  --destructive: #b42318;
+  --border: #e3d7c6;
+  --input: #d9cab5;
+  --ring: var(--brand-gold);
+  --chart-1: #c59b6e;
+  --chart-2: #8c1125;
+  --chart-3: #802739;
+  --chart-4: #8f6a40;
+  --chart-5: #221916;
+  --radius: 0.25rem;
+  --sidebar: var(--brand-ivory);
+  --sidebar-foreground: var(--brand-ink);
+  --sidebar-primary: var(--brand-ink);
+  --sidebar-primary-foreground: var(--brand-ivory);
+  --sidebar-accent: var(--brand-sand);
+  --sidebar-accent-foreground: var(--brand-ink);
+  --sidebar-border: #e3d7c6;
+  --sidebar-ring: var(--brand-gold);
 }
 
 .dark {
@@ -137,8 +153,20 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 section[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  background: var(--brand-gold);
+  color: var(--brand-ink);
 }
