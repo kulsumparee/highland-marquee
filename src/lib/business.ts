@@ -75,9 +75,9 @@ export const menuTiers = [
 ] as const;
 
 export const decorOptions = [
-  { id: "none", name: "Decor not needed / decide later", price: 0 },
-  { id: "half", name: "Basic decor – half hall", price: 100000 },
-  { id: "full", name: "Basic decor – full hall", price: 150000 },
+  { id: "none", name: "No decor / decide later", price: 0 },
+  { id: "half", name: "Half hall decor", price: 100000 },
+  { id: "full", name: "Full hall decor", price: 150000 },
 ] as const;
 
 export const eventTypes = [

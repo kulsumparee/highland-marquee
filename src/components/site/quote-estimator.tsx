@@ -123,7 +123,7 @@ export function QuoteEstimator() {
           </div>
         </fieldset>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-[1.3fr_1fr]">
           <div className="space-y-2">
             <Label htmlFor="decor">Decor</Label>
             <FieldSelect
@@ -132,7 +132,7 @@ export function QuoteEstimator() {
               onChange={setDecorId}
               options={decorOptions.map((d) => ({
                 value: d.id,
-                label: d.price ? `${d.name} (${formatPKR(d.price)})` : d.name,
+                label: d.price ? `${d.name} · ${formatPKR(d.price)}` : d.name,
               }))}
             />
           </div>
@@ -178,7 +178,7 @@ export function QuoteEstimator() {
             </div>
             <div className="flex justify-between gap-4 border-t border-white/15 pt-2 font-medium">
               <dt>Advance to lock your date (25%)</dt>
-              <dd className="text-gold">{formatPKR(totals.advance)}</dd>
+              <dd className="whitespace-nowrap text-gold">{formatPKR(totals.advance)}</dd>
             </div>
           </dl>
         </div>
